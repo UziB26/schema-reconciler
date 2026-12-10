@@ -11,7 +11,6 @@ from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Any, TypeVar
 
-import httpx
 from openai import (
     APIConnectionError,
     APIStatusError,
@@ -190,7 +189,7 @@ class AsyncLLMClient:
             self._client = AsyncOpenAI(
                 api_key=api_key,
                 base_url=config.resolved_base_url,
-                timeout=httpx.Timeout(config.LLM_TIMEOUT_SECONDS),
+                timeout=config.LLM_TIMEOUT_SECONDS,
                 max_retries=0,
             )
 

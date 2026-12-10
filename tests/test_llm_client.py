@@ -165,3 +165,13 @@ async def test_complete_structured_performs_format_repair_retry() -> None:
     assert call_count == 2
     assert parsed == _SampleOutput(status="repaired", score=100)
     assert tokens == 160
+
+
+@pytest.mark.asyncio
+async def test_real_async_llm_client_instantiation() -> None:
+    cfg = Settings(_env_file=None, LLM_API_KEY="ej_test_real_init")
+    client = AsyncLLMClient(cfg)
+    assert client.config.resolved_provider == "spark"
+    assert client.config.resolved_stream is True
+    await client.close()
+
